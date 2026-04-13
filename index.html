@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Minha Garota Favorita 💕</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ff99cc, #ff66aa, #cc99ff, #9966ff);
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: url('https://i.pinimg.com/736x/ec/a8/8c/eca88c495d227b56a22c0d918f59bfb0.jpg') center/cover no-repeat;
+            opacity: 0.12;
+            z-index: -1;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 2;
+            width: 100%;
+            max-width: 720px;           /* Aumentei um pouco */
+            padding: 35px 25px;
+            background: rgba(255, 255, 255, 0.13);
+            border-radius: 28px;
+            backdrop-filter: blur(12px);
+            border: 3px solid rgba(255, 182, 193, 0.65);
+            box-shadow: 0 15px 40px rgba(255, 105, 180, 0.45);
+        }
+
+        .kitty-header {
+            font-size: 4.2rem;
+            margin-bottom: 8px;
+            animation: bounce 3s infinite;
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.8rem;
+            color: #fff;
+            text-shadow: 0 0 20px #ff69b4, 0 0 35px #ff1493;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            font-size: 1.55rem;
+            color: #ffe6f0;
+            margin-bottom: 25px;
+            font-weight: 300;
+        }
+
+        .message {
+            background: rgba(255, 255, 255, 0.16);
+            padding: 28px 20px;
+            border-radius: 22px;
+            margin: 25px 0;
+            border: 2px dashed #ffb6c1;
+            font-size: 1.4rem;
+            line-height: 1.85;
+        }
+
+        .yes {
+            display: none;
+            margin-top: 35px;
+            padding: 25px 20px;
+            background: rgba(255, 255, 255, 0.18);
+            border-radius: 22px;
+            border: 2px dashed #ffb6c1;
+            font-size: 1.35rem;           /* Reduzi um pouco a fonte */
+            line-height: 1.95;            /* Aumentei o espaçamento entre linhas */
+            text-align: center;
+        }
+
+        .button {
+            margin: 15px 8px;
+            padding: 16px 45px;
+            font-size: 1.55rem;
+            background: linear-gradient(45deg, #ff69b4, #ff1493, #c71585);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 20, 147, 0.5);
+            transition: all 0.4s;
+            font-weight: bold;
+        }
+
+        .button:hover {
+            transform: scale(1.1) translateY(-5px);
+        }
+
+        .music-btn {
+            background: #ff1493;
+        }
+
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+
+        .kitty-float {
+            position: absolute;
+            font-size: 38px;
+            pointer-events: none;
+            animation: kittyFloat 13s linear infinite;
+            z-index: 1;
+            opacity: 0.9;
+        }
+
+        @keyframes kittyFloat {
+            0% { transform: translateY(110vh) rotate(0deg); }
+            100% { transform: translateY(-110vh) rotate(720deg); }
+        }
+
+        #musicPlayer {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 240px;
+            height: 60px;
+            border-radius: 14px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            z-index: 10;
+            opacity: 0.85;
+            transition: all 0.5s;
+        }
+
+        @media (max-width: 480px) {
+            .container { max-width: 95%; padding: 25px 15px; }
+            h1 { font-size: 3.2rem; }
+            .message, .yes { font-size: 1.3rem; }
+            .button { padding: 14px 35px; font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="kitties"></div>
+
+    <div class="container">
+        <div class="kitty-header">🐱</div>
+        <h1>Meu Amor...</h1>
+        <p class="subtitle">Com todo carinho do mundo 💖</p>
+
+        <div class="message">
+            <p>Desde o dia que te conheci, meu coração bate no ritmo de uma musiquinha fofa como essa.</p>
+            <p>Você é minha Hello Kitty particular: linda, doce, me faz sorrir todos os dias...</p>
+            <p>Quero viver todas as minhas aventuras ao seu lado. vc é a maior princesa que eu ja vi ...</p>
+        </div>
+
+        <h2 style="font-family: 'Great Vibes', cursive; font-size: 3rem; color: #fff; margin: 20px 0;">
+           vc é a melhor coisa que aconteçeu na minha vida
+        </h2>
+
+        <button class="button" onclick="aceitarPedido()">aperte 💗</button>
+        <button class="button music-btn" onclick="tocarMusica()">🎵 Tocar Música</button>
+
+        <div class="yes" id="resposta">
+            <p>Você acabou de fazer meu dia (e minha vida) inteira mais linda! 🌸</p>
+            <p>Eu te amo tanto... Vamos ser o casal mais fofo do mundo kel? 🐱💗</p>
+        </div>
+    </div>
+
+    <!-- Player da música -->
+    <iframe id="musicPlayer"
+            src="https://www.youtube.com/embed/HwtEBQiuX-c?autoplay=0&loop=1&playlist=HwtEBQiuX-c&controls=1&modestbranding=1&rel=0&mute=1"
+            frameborder="0"
+            allow="autoplay; encrypted-media">
+    </iframe>
+
+    <script>
+        function createKitty() {
+            const kitty = document.createElement('div');
+            kitty.classList.add('kitty-float');
+            kitty.innerHTML = ['🐱', '💖', '🌸', '🎀', '🍓', '🦋'][Math.floor(Math.random() * 6)];
+            kitty.style.left = Math.random() * 100 + 'vw';
+            kitty.style.animationDuration = (Math.random() * 9 + 11) + 's';
+            kitty.style.fontSize = (Math.random() * 28 + 35) + 'px';
+            document.getElementById('kitties').appendChild(kitty);
+            setTimeout(() => kitty.remove(), 23000);
+        }
+
+        setInterval(createKitty, 500);
+        for (let i = 0; i < 15; i++) setTimeout(createKitty, i * 200);
+
+        function tocarMusica() {
+            const player = document.getElementById('musicPlayer');
+            player.src = "https://www.youtube.com/embed/HwtEBQiuX-c?autoplay=1&loop=1&playlist=HwtEBQiuX-c&controls=1&modestbranding=1&rel=0";
+            player.style.width = "300px";
+            player.style.height = "70px";
+            player.style.opacity = "1";
+        }
+
+        function aceitarPedido() {
+            document.querySelectorAll('.button').forEach(btn => btn.style.display = 'none');
+            document.getElementById('resposta').style.display = 'block';
+
+            // Explosão de kitties ao aceitar
+            for (let i = 0; i < 70; i++) {
+                setTimeout(createKitty, i * 30);
+            }
+            tocarMusica();
+        }
+    </script>
+</body>
+</html>
